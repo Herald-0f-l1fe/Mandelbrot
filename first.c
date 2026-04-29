@@ -5,7 +5,7 @@
 
 #define WIDTH   800
 #define HEIGHT  800
-#define MAX_ITER 256
+#define MAX_ITER 100
 #define MAND_EXIT 10.0
 #define zoom_factor 1.1
 
@@ -17,7 +17,7 @@ struct Borders
     float ymax;
 };
 
-uint32_t palette[MAX_ITER + 1];
+uint32_t Palette[MAX_ITER + 1] = {};
 void build_palette(void);
 int compute_mandelbrot_pixel(float c_real, float c_imag);
 void compute_block4_sse(float c_real[4], float c_imag, int iteration_counts[4]);
@@ -60,13 +60,13 @@ int main()
     return 0;
 }
 // Генерация палитры
-void build_palette(void) 
+void build_palette() 
 {
     for (int i = 0; i <= MAX_ITER; i++) 
     {
         if (i == MAX_ITER) 
         {
-            palette[i] = 0xFF000000; // Чёрный
+            Palette[i] = 0xFF000000; // Чёрный
         } 
         else 
         {
@@ -74,7 +74,7 @@ void build_palette(void)
             unsigned char r = (unsigned char)(9 * (1-t)*t*t*t * 255);
             unsigned char g = (unsigned char)(15 * (1-t)*(1-t)*t*t * 255);
             unsigned char bor = (unsigned char)(8.5 * (1-t)*(1-t)*(1-t)*t * 255);
-            palette[i] = (255 << 24) | (bor << 16) | (g << 8) | r; 
+            Palette[i] = (255 << 24) | (bor << 16) | (g << 8) | r; 
         }
     }
 }
@@ -134,7 +134,7 @@ void render_mandelbrot(Image *img, struct Borders bor)
         {
             float cx = bor.xmin + x * dx;
             int iter = CalculateMandelbrot(cx, cy);
-            pixels[y * WIDTH + x] = palette[iter];
+            pixels[y * WIDTH + x] = Palette[iter];
         }
     }
 }

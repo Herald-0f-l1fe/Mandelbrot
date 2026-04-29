@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include <stdint.h>
+#include <stdio.h>
 #include <stdbool.h>
 #include <time.h>
 #include <xmmintrin.h>  
@@ -19,7 +20,7 @@ struct Borders
     float ymax;
 };
 
-uint32_t palette[MAX_ITER + 1];
+uint32_t Palette[MAX_ITER + 1] = {};
 void build_palette();
 int compute_mandelbrot_pixel(float c_real, float c_imag);
 void compute_block4_sse(float c_real[4], float c_imag, int iteration_counts[4]);
@@ -66,15 +67,15 @@ void build_palette()
     {
         if (i == MAX_ITER) 
         {
-            palette[i] = 0xFF000000;
+            Palette[i] = 0xFF000000;
         } 
         else 
         {
             float t = (float)i / MAX_ITER;
             unsigned char r = (unsigned char)(9 * (1-t)*t*t*t * 255);
             unsigned char g = (unsigned char)(15 * (1-t)*(1-t)*t*t * 255);
-            unsigned char b = (unsigned char)(5 * (1-t)*(1-t)*(1-t)*t * 255);
-            palette[i] = (255 << 24) | (b << 16) | (g << 8) | r;
+            unsigned char bor = (unsigned char)(8.5 * (1-t)*(1-t)*(1-t)*t * 255);
+            Palette[i] = (255 << 24) | (bor << 16) | (g << 8) | r; 
         }
     }
 }
@@ -173,7 +174,7 @@ void render_mandelbrot(Image *img, Borders bor)
             compute_block4_sse(c_real, c_imag, iter_counts);
 
             for (int i = 0; i < 4; i++)
-                pixels[y * WIDTH + (x + i)] = palette[iter_counts[i]];
+                pixels[y * WIDTH + (x + i)] = Palette[iter_counts[i]];
 
         }
 
@@ -182,7 +183,7 @@ void render_mandelbrot(Image *img, Borders bor)
         {
             float c_real = bor.xmin + x * dx;
             int iter = compute_mandelbrot_pixel(c_real, c_imag);
-            pixels[y * WIDTH + x] = palette[iter];
+            pixels[y * WIDTH + x] = Palette[iter];
         }
     }
 }
@@ -202,7 +203,7 @@ void handle_input(Borders *bor)
         bor->ymin = -2.0;
         bor->ymax =  2.0;     
     }
-    
+
     float width = bor->xmax - bor->xmin;
     float height = bor->ymax - bor->ymin;
     float centerX = bor->xmin + width / 2;
