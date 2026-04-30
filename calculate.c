@@ -37,4 +37,5 @@ int main()
     printf("After first optimization I got a %f fps increase\n", 100*(a2-a1)/a1);
     printf("After second optimization I got a %f fps increase\n", 100*(a3-a2)/a2);
     printf("After third optimization I got a %f fps increase\n", 100*(a4-a3)/a3);
+    printf("After all optimization I got a %f fps increase and %f\n", 100*(a4-a1)/a1, a4/a1);
 }
