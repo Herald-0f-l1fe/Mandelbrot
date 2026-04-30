@@ -77,6 +77,11 @@ double run_benchmark(struct Borders bor)
 int main() 
 {
     struct Borders bor = {-2.5, 1.5, -2.0, 2.0};
+    double fps_arr[10] = {};
+    for (int i = 0; i < 10; i++) 
+    {
+        fps_arr[i] = REPEAT_COUNT / run_benchmark(bor);
+    }
 
     double seconds = run_benchmark(bor);
 
@@ -86,7 +91,12 @@ int main()
     printf("Total time: %.3f seconds\n", seconds);
     printf("Time per pixel (100x): %.3f us\n", seconds / (WIDTH * HEIGHT) * 1e6);
     printf("FPS (if rendered): %.1f\n", REPEAT_COUNT / seconds);
-
+    printf("FPS array (10 runs):\n");
+    for (int i = 0; i < 10; i++) 
+    {
+        printf(" %d: %.1f\n", i + 1, fps_arr[i]);
+    }
+    printf("\n");
     return 0;
 }
 
